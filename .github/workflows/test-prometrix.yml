@@ -15,15 +15,15 @@ jobs:
         pydantic: ["1.10.*", "2.*"]
     steps:
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.10"
           cache: "pip"
 
       - name: Create k8s Kind Cluster
-        uses: helm/kind-action@v1.12.0
+        uses: helm/kind-action@a1b0e391336a6ee6713a0583f8c6240d70863de3 # v1.12.0
         with:
           node_image: kindest/node:v1.25.3
 
@@ -64,7 +64,7 @@ jobs:
           pip install "pydantic==${{ matrix.pydantic }}"
 
       - name: Setup Prometrix <-> Github runner tunnel
-        uses: vbem/k8s-port-forward@v1
+        uses: vbem/k8s-port-forward@c248effab74cd5203af11c660a8a1dceac2e0078 # v1.0.2
         with:
           workload: 'service/kind-prometheus-kube-prome-prometheus'
           mappings: 9090:9090
