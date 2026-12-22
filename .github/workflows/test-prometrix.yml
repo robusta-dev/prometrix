@@ -33,7 +33,7 @@ jobs:
           helm repo add stable https://charts.helm.sh/stable
           helm repo update
           kubectl create namespace prometheus
-          helm install kind-prometheus prometheus-community/kube-prometheus-stack --namespace prometheus --set prometheus.service.nodePort=30000 --set prometheus.service.type=NodePort --set grafana.service.nodePort=31000 --set grafana.service.type=NodePort --set alertmanager.service.nodePort=32000 --set alertmanager.service.type=NodePort --set prometheus-node-exporter.service.nodePort=32001 --set prometheus-node-exporter.service.type=NodePort
+          helm install kind-prometheus prometheus-community/kube-prometheus-stack --version 96.5.0 --namespace prometheus --set prometheus.service.nodePort=30000 --set prometheus.service.type=NodePort --set grafana.service.nodePort=31000 --set grafana.service.type=NodePort --set alertmanager.service.nodePort=32000 --set alertmanager.service.type=NodePort --set prometheus-node-exporter.service.nodePort=32001 --set prometheus-node-exporter.service.type=NodePort
       - name: Kind deployment diagnostics
         run: |
           for i in $(seq 1 12); do
@@ -58,7 +58,13 @@ jobs:
 
       - name: Install Prometrix
         run: |
-          curl -sSL https://install.python-poetry.org | python3 - --version 1.4.0
+          python -m venv "$RUNNER_TEMP/poetry"
+          "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/poetry-requirements.txt
+          # Poetry treats a venv holding this file as its own install, so with
+          # virtualenvs.create false it installs into the Python that created the venv.
+          touch "$RUNNER_TEMP/poetry/poetry_env"
+          mkdir -p "$HOME/.local/bin"
+          ln -sf "$RUNNER_TEMP/poetry/bin/poetry" "$HOME/.local/bin/poetry"
           poetry config virtualenvs.create false
           poetry install --with test
           pip install "pydantic==${{ matrix.pydantic }}"
