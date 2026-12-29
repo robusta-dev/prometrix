@@ -1,6 +1,7 @@
 # The build tools for python-publish.yml.
-# To regenerate, replace everything below these three lines with the output of:
-# printf 'build\npoetry-core\n' | uv pip compile - --quiet --generate-hashes --no-annotate --no-header --python-platform linux --python-version 3.11 --exclude-newer 2026-12-14T00:00:00Z
+# To regenerate, replace everything below these four lines with the output of:
+# printf 'build\npoetry-core\n' | uv pip compile - --quiet --generate-hashes --no-annotate --no-header --python-platform linux --python-version 3.11 --exclude-newer "7 days"
+# To take a package sooner, add for it and for each dependency that is also too new: --exclude-newer-package <package>=false
 build==1.6.1 \
     --hash=sha256:51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53 \
     --hash=sha256:ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7

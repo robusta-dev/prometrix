@@ -5,6 +5,7 @@ authors = ["Avi Kotlicky <avi@robusta.dev>"]
 readme = "README.md"
 packages = [{include = "prometrix"}]
 description = "A Python Prometheus client for all Prometheus instances."
+requires-poetry = ">=2.4.0"  # older versions ignore min-release-age in poetry.toml
 
 [tool.poetry.urls]
 "Homepage" = "https://github.com/robusta-dev/prometrix"
