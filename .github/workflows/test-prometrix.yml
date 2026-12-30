@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pydantic: ["1.10.*", "2.*"]
+        pydantic: ["1", "2"]
     steps:
 
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -60,14 +60,14 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/poetry"
           "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/poetry-requirements.txt
-          # Poetry treats a venv holding this file as its own install, so with
-          # virtualenvs.create false it installs into the Python that created the venv.
-          touch "$RUNNER_TEMP/poetry/poetry_env"
           mkdir -p "$HOME/.local/bin"
           ln -sf "$RUNNER_TEMP/poetry/bin/poetry" "$HOME/.local/bin/poetry"
           poetry config virtualenvs.create false
           poetry install --with test
-          pip install "pydantic==${{ matrix.pydantic }}"
+
+      - name: Install pydantic 1
+        if: matrix.pydantic == '1'
+        run: pip install --require-hashes --no-deps -r .github/pydantic-1-requirements.txt
 
       - name: Setup Prometrix <-> Github runner tunnel
         uses: vbem/k8s-port-forward@c248effab74cd5203af11c660a8a1dceac2e0078 # v1.0.2
