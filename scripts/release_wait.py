@@ -1,6 +1,6 @@
-"""Check the wait on new package versions in pyproject.toml and the dates of its early
-exceptions. With "prune", also delete each exception line the wait has passed, which
-would otherwise hold its package back at its date."""
+"""Check the wait on new package versions in pyproject.toml, that it is set only under
+[tool.uv], and the dates of its early exceptions. With "prune", also delete each exception
+line the wait has passed, which would otherwise hold its package back at its date."""
 
 import re
 import sys
@@ -10,9 +10,22 @@ from pathlib import Path
 
 DATE = r"\d{4}-\d\d-\d\dT00:00:00Z"
 
+
+def waits(node, where=()):
+    """The path of every wait setting in the parsed file."""
+    pairs = node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ()
+    for key, value in pairs:
+        if key in ("exclude-newer", "exclude-newer-package"):
+            yield (*where, key)
+        yield from waits(value, (*where, str(key)))
+
+
 path = Path("pyproject.toml")
 text = path.read_text()
-uv = tomllib.loads(text)["tool"]["uv"]
+config = tomllib.loads(text)
+extra = [".".join(p) for p in waits(config) if p[:-1] != ("tool", "uv")]
+assert not extra, f"set a wait only directly under [tool.uv], remove: {', '.join(extra)}"
+uv = config["tool"]["uv"]
 days = int(uv["exclude-newer"].removesuffix(" days"))
 assert days >= 7, "exclude-newer must be 7 days or more"
 now = datetime.now(UTC)
