@@ -28,7 +28,7 @@ For instructions on using Flake8 and PyRight tools with PyCharm, see:
 
 Robusta uses [pre-commit](https://pre-commit.com/) to run Black, ISort, Flake8 and PyRight (and some other minor hooks) before each commit.
 
-To do so, install Prometrix's dependencies with `cd src/ && poetry install` and then install the hook by running `pre-commit install`
+To do so, install Prometrix's dependencies as [Contributing](./CONTRIBUTING.md) describes and then install the hook by running `pre-commit install`
 
 ## Data classes
 

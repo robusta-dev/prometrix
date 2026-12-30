@@ -1,35 +1,57 @@
-[tool.poetry]
+[project]
 name = "prometrix"
 version = "0.2.13"
-authors = ["Avi Kotlicky <avi@robusta.dev>"]
-readme = "README.md"
-packages = [{include = "prometrix"}]
 description = "A Python Prometheus client for all Prometheus instances."
-requires-poetry = ">=2.4.0"  # older versions ignore min-release-age in poetry.toml
+authors = [{ name = "Avi Kotlicky", email = "avi@robusta.dev" }]
+requires-python = ">=3.10,<4.0"
+readme = "README.md"
+license-files = ["LICENSE.md"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "urllib3>=2.7.0,<3.0.0", # pinned to patch urllib3 cves (CVE-2026-44431, CVE-2026-44432)
+    "botocore>=1.38,<2",
+    "boto3>=1.38,<2",
+    "pydantic>=1.8.2,<3", # 1.8.2 minimum to patch pydantic CVE (CVE-2021-29510)
+    "prometheus-api-client>=0.7.0,<0.8",
+    "zipp>=3.20.1,<4", # added to Pin transitive dependency, not needed directly
+    "idna>=3.7,<4",
+    "requests>2.32.4",
+]
 
-[tool.poetry.urls]
-"Homepage" = "https://github.com/robusta-dev/prometrix"
+[project.urls]
+Homepage = "https://github.com/robusta-dev/prometrix"
 "Bug Tracker" = "https://github.com/robusta-dev/prometrix/issues"
 
-[tool.poetry.dependencies]
-python = ">=3.10,<4.0"
-urllib3 = ">=2.7.0,<3.0.0" # pinned to patch urllib3 cves (CVE-2026-44431, CVE-2026-44432)
-botocore = "^1.38"
-boto3 = "^1.38"
-pydantic = ">=1.8.2,<3" # 1.8.2 minimum to patch pydantic CVE (CVE-2021-29510)
-prometheus-api-client = "^0.7.0"
-zipp = "^3.20.1" # added to Pin transitive dependency, not needed directly
-idna = "^3.7"
-requests = ">2.32.4"
+[dependency-groups]
+test = [
+    "pyyaml>=6.0.0,<7",
+    "pytimeparse>=1.1.0,<2",
+]
 
+[tool.uv]
+# Pick only versions released at least 7 days ago.
+exclude-newer = "7 days"
 
-[tool.poetry.group.test]
-optional = true
+[tool.uv.exclude-newer-package]
+# To take a CVE fix sooner, add a line below for the package, and one for each dependency of it that is also too new,
+# naming the CVE in a comment at the end of the line:
+# "<package>" = "<tomorrow in UTC, YYYY-MM-DD>T00:00:00Z"  # CVE-<id>
+# Then run this, with one --upgrade-package for each line added, so the other packages in uv.lock stay as they are:
+# uvx uv@0.14.0 lock --upgrade-package <package>
+# make update-deps first deletes each line whose date the wait above has passed.
 
-[tool.poetry.group.test.dependencies]
-pyyaml = "^6.0.0"
-pytimeparse = "^1.1.0"
+[tool.uv.build-backend]
+# The package sits at the repository root, not under src/ where uv_build looks by default.
+module-root = ""
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

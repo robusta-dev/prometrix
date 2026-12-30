@@ -131,10 +131,11 @@ If you'd like to contribute to this package, please follow the guidelines specif
 Releasing
 ----------
 
-To release a new version, bump the version number in pyproject.toml and run:
+To release a new version, run `uv version <new-version>`, commit the pyproject.toml and uv.lock it changes, and then run:
 
 ```
-poetry publish --build --username=<username> --password=<password>
+uv build --clear
+uv publish --username=<username> --password=<password>
 ```
 
 We're planning to automate this with GitHub actions but it hasn't been fully setup or tested yet.

@@ -1,0 +1,3 @@
+# pydantic 1 for test-prometrix.yml, which also tests with the pydantic 2 in uv.lock.
+# make update-deps compiles this file; uv takes the wait on new versions from pyproject.toml.
+pydantic==1.10.*
