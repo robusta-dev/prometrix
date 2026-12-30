@@ -1,6 +1,7 @@
 """Check the wait on new package versions in pyproject.toml, that it is set only under
-[tool.uv], and the dates of its early exceptions. With "prune", also delete each exception
-line the wait has passed, which would otherwise hold its package back at its date."""
+[tool.uv] with no uv.toml to override it, and the dates of its early exceptions. With
+"prune", also delete each exception line the wait has passed, which would otherwise hold
+its package back at its date."""
 
 import re
 import sys
@@ -13,13 +14,19 @@ DATE = r"\d{4}-\d\d-\d\dT00:00:00Z"
 
 def waits(node, where=()):
     """The path of every wait setting in the parsed file."""
-    pairs = node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ()
+    if isinstance(node, dict):
+        pairs = node.items()
+    elif isinstance(node, list):
+        pairs = enumerate(node)
+    else:
+        return
     for key, value in pairs:
         if key in ("exclude-newer", "exclude-newer-package"):
             yield (*where, key)
         yield from waits(value, (*where, str(key)))
 
 
+assert not Path("uv.toml").exists(), "uv.toml overrides [tool.uv], move its settings to pyproject.toml"
 path = Path("pyproject.toml")
 text = path.read_text()
 config = tomllib.loads(text)
