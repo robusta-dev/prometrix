@@ -1,7 +1,7 @@
 """Check the wait on new package versions in pyproject.toml, that it is set only under
-[tool.uv] with no uv.toml to override it, and the dates of its early exceptions. With
-"prune", also delete each exception line the wait has passed, which would otherwise hold
-its package back at its date."""
+[tool.uv] with no uv.toml to override it, and that each early exception is a dated line
+of its own. With "prune", also delete each exception line the wait has passed, which
+would otherwise hold its package back at its date."""
 
 import re
 import sys
@@ -10,6 +10,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 DATE = r"\d{4}-\d\d-\d\dT00:00:00Z"
+# An exception on its own line, the one form prune deletes, so the check accepts no other.
+LINE = rf"""(?m)^["']?[\w.-]+["']?[ \t]*=[ \t]*["']({DATE})["'].*\n?"""
 
 
 def waits(node, where=()):
@@ -42,8 +44,9 @@ for name, value in uv.get("exclude-newer-package", {}).items():
     date = str(value)
     ok = re.fullmatch(DATE, date) and datetime.fromisoformat(date) <= now + timedelta(1)
     assert ok, f"{name}: use a date no later than tomorrow, as YYYY-MM-DDT00:00:00Z"
+left = tomllib.loads(re.sub(LINE, "", text))["tool"]["uv"].get("exclude-newer-package")
+assert not left, f"put each exception on its own line: {', '.join(left or ())}"
 
 if sys.argv[1:] == ["prune"]:
     cutoff = f"{now - timedelta(days):%Y-%m-%dT%H:%M:%SZ}"
-    line = rf"""(?m)^[^#\n]*=\s*["']({DATE})["'].*\n?"""
-    path.write_text(re.sub(line, lambda m: "" if m[1] <= cutoff else m[0], text))
+    path.write_text(re.sub(LINE, lambda m: "" if m[1] <= cutoff else m[0], text))
