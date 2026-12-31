@@ -6,6 +6,7 @@ authors = [{ name = "Avi Kotlicky", email = "avi@robusta.dev" }]
 requires-python = ">=3.10,<4.0"
 readme = "README.md"
 license-files = ["LICENSE.md"]
+# The Python versions that requires-python allows, listed by hand: add each new CPython release.
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
