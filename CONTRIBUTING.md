@@ -3,7 +3,7 @@ Contributions are welcome. Fork the project, make changes and create a PR. We ca
 
 * [Coding Conventions](./CODING-CONVENTIONS.md)
 
-Dependencies are managed with [uv](https://docs.astral.sh/uv/) 0.14.0 or newer:
+Dependencies are managed with [uv](https://docs.astral.sh/uv/), in a version that `required-version` in `pyproject.toml` allows:
 
 * `uv sync --locked --group test --group pydantic-2` installs Prometrix and its test dependencies from `uv.lock`. Use `--group pydantic-1` instead to work with pydantic 1.
 * `uv lock --upgrade` updates `uv.lock`.

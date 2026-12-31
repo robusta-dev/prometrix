@@ -134,8 +134,7 @@ Releasing
 To release a new version, run `uv version <new-version>`, commit the pyproject.toml and uv.lock it changes, and then run:
 
 ```
-uv sync --locked --only-group build
-uv build --clear --no-build-isolation --force-pep517
+uv build --clear
 uv publish --token <PyPI API token>
 ```
 

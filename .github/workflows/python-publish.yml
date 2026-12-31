@@ -31,10 +31,7 @@ jobs:
       with:
         resolution-strategy: lowest # the oldest uv that required-version allows
     - name: Build package
-      run: |
-        uv sync --locked --only-group build
-        # without --force-pep517, uv builds with its bundled backend instead of the locked uv_build
-        uv build --no-build-isolation --force-pep517
+      run: uv build
     - name: Check package files
       # uv writes pyproject.toml.orig into the sdist, beside the pyproject.toml it rewrites
       run: python scripts/check_package_files.py --allow pyproject.toml.orig dist/*
