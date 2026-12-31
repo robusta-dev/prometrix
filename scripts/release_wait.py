@@ -11,7 +11,7 @@ from pathlib import Path
 
 DATE = r"\d{4}-\d\d-\d\dT00:00:00Z"
 # An exception line, the form prune deletes; the check fails an exception in any other form.
-LINE = rf"""(?m)^["']?[\w.-]+["']?[ \t]*=[ \t]*["']({DATE})["'].*\n?"""
+LINE = rf"""(?m)^[ \t]*["']?[\w.-]+["']?[ \t]*=[ \t]*["']({DATE})["'].*\n?"""
 
 
 def waits(node, where=()):
@@ -45,9 +45,7 @@ for name, value in uv.get("exclude-newer-package", {}).items():
     ok = re.fullmatch(DATE, date) and datetime.fromisoformat(date) <= now + timedelta(1)
     assert ok, f"{name}: use a date no later than tomorrow, as YYYY-MM-DDT00:00:00Z"
 left = tomllib.loads(re.sub(LINE, "", text))["tool"]["uv"].get("exclude-newer-package")
-assert (
-    not left
-), f"{', '.join(left or ())}: write each exception as a line like the example"
+assert not left, f"{', '.join(left or ())}: write as the commented example line"
 
 if sys.argv[1:] == ["prune"]:
     cutoff = f"{now - timedelta(days):%Y-%m-%dT%H:%M:%SZ}"
