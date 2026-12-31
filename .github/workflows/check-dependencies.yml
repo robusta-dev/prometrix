@@ -1,26 +1,15 @@
 name: Check Dependencies
 
 on:
-  push:
   pull_request:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 6 * * 1"
 
 jobs:
-  lockfile:
-    runs-on: ubuntu-latest
-    steps:
-
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          # A uv bump also moves the other workflows, the Makefile and, in pyproject.toml, the uv_build range and the relock command
-          version: "0.14.0"
-          # SHA-256 of uv-x86_64-unknown-linux-gnu.tar.gz for this version; update both together
-          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
-
-      - name: Check the lockfile and the wait on new versions
-        run: |
-          uv run --no-project --python ">=3.11" scripts/release_wait.py
-          uv lock --check
-          make check-pins PINNED_UV=uv
+  uv-lock:
+    uses: HolmesGPT/holmesgpt/.github/workflows/uv-lock.yaml@d29e8f19a8c65528896127b3b33e628e76f76b35
+    permissions:
+      contents: write # scheduled runs only; other runs reduce it to read
+      issues: write # scheduled runs only

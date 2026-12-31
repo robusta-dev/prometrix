@@ -28,15 +28,10 @@ jobs:
         python-version: '3.x'
     - name: Set up uv
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      with:
-        # A uv bump also moves the other workflows, the Makefile and, in pyproject.toml, the uv_build range and the relock command
-        version: "0.14.0"
-        # SHA-256 of uv-x86_64-unknown-linux-gnu.tar.gz for this version; update both together
-        checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
     - name: Build package
-      # While the uv_build range in pyproject.toml admits the uv set up above, uv builds with its own copy of the
-      # backend and downloads no build tools; outside that range it downloads uv_build from PyPI.
-      run: uv build
+      run: |
+        uv sync --locked --only-group build
+        uv build --no-build-isolation
     - name: Check package files
       # uv writes pyproject.toml.orig into the sdist, beside the pyproject.toml it rewrites
       run: python scripts/check_package_files.py --allow pyproject.toml.orig dist/*

@@ -31,22 +31,20 @@ Homepage = "https://github.com/robusta-dev/prometrix"
 "Bug Tracker" = "https://github.com/robusta-dev/prometrix/issues"
 
 [dependency-groups]
+build = ["uv_build>=0.14.0,<0.15.0"]
+pydantic-1 = ["pydantic==1.10.*"]
+pydantic-2 = ["pydantic>=2,<3"]
 test = [
     "pyyaml>=6.0.0,<7",
     "pytimeparse>=1.1.0,<2",
 ]
 
 [tool.uv]
+required-version = ">=0.14.0"
 # Pick only versions released at least 7 days ago.
 exclude-newer = "7 days"
-
-[tool.uv.exclude-newer-package]
-# To take a CVE fix sooner, add a line below for the package, and one for each dependency of it that is also too new,
-# naming the CVE in a comment at the end of the line:
-# "<package>" = "<tomorrow in UTC, YYYY-MM-DD>T00:00:00Z"  # CVE-<id>
-# Then run this, with one --upgrade-package for each line added, so the other packages in uv.lock stay as they are:
-# uvx uv@0.14.0 lock --upgrade-package <package>
-# make update-deps first deletes each line whose date the wait above has passed.
+# The tests run under pydantic 1 and under pydantic 2.
+conflicts = [[{ group = "pydantic-1" }, { group = "pydantic-2" }]]
 
 [tool.uv.build-backend]
 # The package sits at the repository root, not under src/ where uv_build looks by default.

@@ -3,9 +3,9 @@ Contributions are welcome. Fork the project, make changes and create a PR. We ca
 
 * [Coding Conventions](./CODING-CONVENTIONS.md)
 
-Dependencies are managed with [uv](https://docs.astral.sh/uv/) 0.9.17 or newer, which reads the wait set in `pyproject.toml`:
+Dependencies are managed with [uv](https://docs.astral.sh/uv/) 0.14.0 or newer:
 
-* `uv sync --group test` installs Prometrix and its test dependencies from `uv.lock`.
-* `make update-deps` updates `uv.lock` and `.github/pydantic-1-requirements.txt`. It also deletes the early exceptions that the wait has passed, so relock through it, except when taking a fix early (below).
+* `uv sync --locked --group test --group pydantic-2` installs Prometrix and its test dependencies from `uv.lock`. Use `--group pydantic-1` instead to work with pydantic 1.
+* `uv lock --upgrade` updates `uv.lock`.
 
-New versions are picked up only after the wait that `exclude-newer` sets in `pyproject.toml`. To take a fix sooner, follow the comment under `[tool.uv.exclude-newer-package]` there.
+New versions are picked up only after the wait that `exclude-newer` sets in `pyproject.toml`. To take a CVE fix sooner, add a line for the package under `[tool.uv.exclude-newer-package]` there, and one for each dependency of it that is also too new, each dated just after the upload time of the last file of the release and with a comment naming the CVE, then run `uv lock --upgrade-package <package>`.
