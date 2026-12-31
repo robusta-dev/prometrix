@@ -8,4 +8,4 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/) 0.14.0 or newer:
 * `uv sync --locked --group test --group pydantic-2` installs Prometrix and its test dependencies from `uv.lock`. Use `--group pydantic-1` instead to work with pydantic 1.
 * `uv lock --upgrade` updates `uv.lock`.
 
-New versions are picked up only after the wait that `exclude-newer` sets in `pyproject.toml`. To take a CVE fix sooner, add a line for the package under `[tool.uv.exclude-newer-package]` there, and one for each dependency of it that is also too new, each dated just after the upload time of the last file of the release and with a comment naming the CVE, then run `uv lock --upgrade-package <package>`.
+New versions are picked up only after the wait that `exclude-newer` sets in `pyproject.toml`. To take a CVE fix sooner, add a line for the package under `[tool.uv.exclude-newer-package]` there, and one for each dependency of it that is also too new, each dated to the first whole second after the upload of the release's last file and with a comment naming the CVE, then run `uv lock --upgrade-package <package>`.

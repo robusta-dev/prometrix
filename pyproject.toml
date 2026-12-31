@@ -31,6 +31,7 @@ Homepage = "https://github.com/robusta-dev/prometrix"
 "Bug Tracker" = "https://github.com/robusta-dev/prometrix/issues"
 
 [dependency-groups]
+# The release build installs this group and builds with build isolation off, so it uses the uv_build that uv.lock pins.
 # Keep in step with [build-system].requires.
 build = ["uv_build>=0.14.0,<0.15.0"]
 pydantic-1 = ["pydantic==1.10.*"]
