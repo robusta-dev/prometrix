@@ -31,7 +31,7 @@ path = Path("pyproject.toml")
 text = path.read_text()
 config = tomllib.loads(text)
 # uv also reads a wait in [tool.uv.pip], used by `uv pip compile`, and in each [[tool.uv.index]] entry, for the packages
-# from that index, in place of the [tool.uv] one. waits() walks the whole file, to cover any place a later uv adds too.
+# from that index, in place of the [tool.uv] one.
 extra = [".".join(p) for p in waits(config) if p[:-1] != ("tool", "uv")]
 assert not extra, f"set a wait only directly under [tool.uv], remove: {', '.join(extra)}"
 uv = config["tool"]["uv"]
