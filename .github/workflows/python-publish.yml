@@ -30,7 +30,7 @@ jobs:
       run: uv build
     - name: Check package files
       # uv writes pyproject.toml.orig into the sdist, beside the pyproject.toml it rewrites
-      run: uv run --no-project python scripts/check_package_files.py --allow pyproject.toml.orig dist/*
+      run: python3 scripts/check_package_files.py --allow pyproject.toml.orig dist/*
     - name: Publish package
       uses: pypa/gh-action-pypi-publish@27b31702a0e7fc50959f5ad993c78deac1bdfc29
       with:

@@ -24,12 +24,6 @@ For instructions on using Flake8 and PyRight tools with PyCharm, see:
 
 - [Installing third-party tools in PyCharm](https://www.jetbrains.com/help/pycharm/configuring-third-party-tools.html#remote-ext-tools)
 
-## Pre-Commit Hooks
-
-Robusta uses [pre-commit](https://pre-commit.com/) to run Black, ISort, Flake8 and PyRight (and some other minor hooks) before each commit.
-
-To do so, install Prometrix's dependencies as [Contributing](./CONTRIBUTING.md) describes and then install the hook by running `pre-commit install`
-
 ## Data classes
 
 Use `pydantic.BaseModel` instead of Python `dataclasses` when possible. Pydantic performs data validation whereas Python `dataclasses` just reduce boilerplate code like defining `__init__()`
@@ -37,5 +31,3 @@ Use `pydantic.BaseModel` instead of Python `dataclasses` when possible. Pydantic
 ## Imports
 
 Use absolute imports whenever possible. For example, instead of `from . import foo`, use `from prometrix import foo`
-
-To help with that, pre-commit hook will automatically fix relative imports to absolute imports.
