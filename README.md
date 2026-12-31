@@ -135,7 +135,7 @@ To release a new version, run `uv version <new-version>`, commit the pyproject.t
 
 ```
 uv sync --locked --only-group build
-uv build --clear --no-build-isolation
+uv build --clear --no-build-isolation --force-pep517
 uv publish --username=<username> --password=<password>
 ```
 
