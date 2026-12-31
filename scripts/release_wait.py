@@ -26,14 +26,14 @@ def waits(node, where=()):
         yield from waits(value, (*where, str(key)))
 
 
-assert not Path("uv.toml").exists(), "uv.toml overrides [tool.uv], move its settings to pyproject.toml"
+assert not Path("uv.toml").exists(), "move uv.toml's settings to pyproject.toml"
 path = Path("pyproject.toml")
 text = path.read_text()
 config = tomllib.loads(text)
 # uv also reads a wait in [tool.uv.pip], used by `uv pip compile`, and in each [[tool.uv.index]] entry, for the packages
 # from that index, in place of the [tool.uv] one.
 extra = [".".join(p) for p in waits(config) if p[:-1] != ("tool", "uv")]
-assert not extra, f"set a wait only directly under [tool.uv], remove: {', '.join(extra)}"
+assert not extra, f"set waits only directly under [tool.uv], not at: {', '.join(extra)}"
 uv = config["tool"]["uv"]
 days = int(uv["exclude-newer"].removesuffix(" days"))
 assert days >= 7, "exclude-newer must be 7 days or more"
