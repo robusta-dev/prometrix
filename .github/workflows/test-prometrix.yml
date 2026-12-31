@@ -16,13 +16,10 @@ jobs:
     steps:
 
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
-        with:
-          python-version: "3.10"
-
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.10"
 
       - name: Create k8s Kind Cluster
         uses: helm/kind-action@a1b0e391336a6ee6713a0583f8c6240d70863de3 # v1.12.0
@@ -58,10 +55,6 @@ jobs:
           echo "kind-prometheus-kube-prome-prometheus did not reach Running state"
           exit 1
 
-      - name: Install Prometrix
-        run: |
-          uv sync --locked --group test --group pydantic-${{ matrix.pydantic }} --python 3.10
-
       - name: Setup Prometrix <-> Github runner tunnel
         uses: vbem/k8s-port-forward@c248effab74cd5203af11c660a8a1dceac2e0078 # v1.0.2
         with:
@@ -76,7 +69,7 @@ jobs:
       - name: Run Prometrix tests
         run: |
           sleep 10
-          uv run --locked --group test --group pydantic-${{ matrix.pydantic }} --python 3.10 python tests/main.py tests/config_github_kind.yaml
+          uv run --locked --group test --group pydantic-${{ matrix.pydantic }} python tests/main.py tests/config_github_kind.yaml
 
   run_tests:
     needs: tests
