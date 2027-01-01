@@ -1,4 +1,4 @@
-# This workflow will upload a Python Package using Twine when a release is created
+# This workflow will upload a Python Package using uv when a release is published
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#publishing-to-package-registries
 
 # This workflow uses actions that are not certified by GitHub.
@@ -22,20 +22,16 @@ jobs:
 
     steps:
     - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
-    - name: Set up Python
-      uses: actions/setup-python@3542bca2639a428e1796aaa6a2ffef0c0f575566 # v3.1.4
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
-        python-version: '3.x'
-    - name: Install dependencies
-      run: |
-        pip install --require-hashes --only-binary :all: -r .github/build-requirements.txt
+        resolution-strategy: lowest # the oldest uv that required-version allows
     - name: Build package
-      # --no-isolation builds with the pinned poetry-core installed above
-      run: python -m build --no-isolation
+      run: uv build
     - name: Check package files
-      run: python scripts/check_package_files.py dist/*
+      # uv writes pyproject.toml.orig into the sdist, beside the pyproject.toml it rewrites
+      run: python3 scripts/check_package_files.py --allow pyproject.toml.orig dist/*
     - name: Publish package
-      uses: pypa/gh-action-pypi-publish@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-      with:
-        user: __token__
-        password: ${{ secrets.PYPI_API_TOKEN }}
+      env:
+        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      run: uv publish

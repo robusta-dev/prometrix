@@ -131,13 +131,7 @@ If you'd like to contribute to this package, please follow the guidelines specif
 Releasing
 ----------
 
-To release a new version, bump the version number in pyproject.toml and run:
-
-```
-poetry publish --build --username=<username> --password=<password>
-```
-
-We're planning to automate this with GitHub actions but it hasn't been fully setup or tested yet.
+To release a new version, run `uv version <new-version>`, merge the `pyproject.toml` and `uv.lock` it changes into `master`, and then publish a GitHub release on that commit. Publishing the release runs [python-publish.yml](./.github/workflows/python-publish.yml), which builds the package, checks its files against what git tracks and uploads it to PyPI.
 
 License
 -------
